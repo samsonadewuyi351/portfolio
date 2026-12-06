@@ -194,3 +194,11 @@ nav a:hover {
   color: #ffffff;
   transform: translateY(-1px);
 }
+.project-thumb {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  display: block;
+}
