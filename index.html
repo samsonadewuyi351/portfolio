@@ -3,67 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samson | Web Developer & UI/UX Designer</title>
+  <title>Samson Adewuyi — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header class="navbar">
-    <nav class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+  <header class="topbar">
+    <a href="#top" class="brand" id="top">
+      <span class="brand-name">Samson Adewuyi</span>
+      <span class="brand-role">Frontend &amp; UI/UX Builder</span>
+    </a>
+
+    <nav class="pill-nav" aria-label="Portfolio sections">
+      <button type="button" class="pill-btn active" data-tab="work" aria-selected="true">Work</button>
+      <button type="button" class="pill-btn" data-tab="info" aria-selected="false">Info</button>
     </nav>
+
+    <div class="top-links">
+      <a href="https://github.com/samsonadewuyi351" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <h1>SAMSON</h1>
-      <p class="subtitle"> A computer science student &amp; web Developer</p>
-      <a href="#work" class="btn">view my work</a>
-    </section>
+    <section class="hero reveal">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>Black &amp; Blue Showcase · Work &amp; Identity</span>
+      </div>
 
-    <!-- Selected Projects -->
-    <section id="work" class="projects-section">
-      <h2>Selected Projects</h2>
-      <div class="projects-grid">
-        <article class="card">
-          <div class="card-preview"></div>
-          <h3>Personal Developer Portfolio</h3>
-          <p>Dark-mode portfolio website design</p>
-        </article>
+      <h1 class="hero-title">
+        I build <span class="blue-grad">sharp interfaces</span><br />
+        &amp; practical web experiences.
+      </h1>
 
-        <article class="card">
-          <div class="card-preview"></div>
-          <h3>Local Business Landing Page</h3>
-          <p>Clean, responsive barbershop landing page with WhatsApp bookings</p>
-        </article>
+      <div class="hero-bottom">
+        <p class="hero-sub">
+          Focused on clean structure, responsive layouts, and real business pages that feel fast and intentional.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="jumpToWork">Explore 2 Projects ↓</button>
+          <button type="button" class="btn-ghost" id="jumpToInfo">About Me</button>
+        </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-      <h2>About</h2>
-      <p>Web developer and Designer focused on clean, responsive websites.</p>
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-      <h2>Contact</h2>
-      <p>Have a project or idea in mind? Let's connect.</p>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iyandaadewuyi01@gmail.com" target="_blank" rel="noopener noreferrer" class="btn">Email Me</a>
+    <!-- WORK TAB PANEL (2 FEATURED ITEMS) -->
+    <section id="panel-work" class="tab-panel is-active" aria-label="Work">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <span class="count">02</span>
+      </div>
+
+      <div class="two-grid">
+        <!-- Item 1: Barbershop Demo -->
+        <a href="business-demo.html" class="showcase-card anim-card">
+          <div class="card-preview blue-tint">
+            <span class="preview-pill">Live Demo · 01</span>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-content">
+            <h3>PrimeCut Grooming Lounge</h3>
+            <p>
+              Barbershop landing experience designed around service clarity, transparent pricing, and fast booking flow.
+            </p>
+            <div class="tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Mobile First</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 2: Second Work Item -->
+        <a href="https://samsonadewuyi351.github.io/portfolio/" target="_blank" rel="noopener" class="showcase-card anim-card">
+          <div class="card-preview cobalt-tint">
+            <span class="preview-pill">Web System · 02</span>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-content">
+            <h3>Personal Portfolio &amp; UI Layout</h3>
+            <p>
+              Custom responsive portfolio architecture with dark-blue visual hierarchy, interactive views, and GitHub Pages deployment.
+            </p>
+            <div class="tags">
+              <span>UI/UX</span>
+              <span>Responsive Grid</span>
+              <span>GitHub Pages</span>
+            </div>
+          </div>
+        </a>
+      </div>
     </section>
-    
+
+    <!-- INFO TAB PANEL (JOURNEY + PERSONAL PHOTOS) -->
+    <section id="panel-info" class="tab-panel" aria-label="Info" hidden>
+      <div class="section-head">
+        <h2>Journey &amp; Identity</h2>
+        <span class="count">INFO</span>
+      </div>
+
+      <div class="info-layout">
+        <div class="story-box anim-card">
+          <span class="eyebrow">My Journey</span>
+          <h3>Learning by building, refining every detail.</h3>
+          <p>
+            I enjoy taking ideas from rough layout concepts to working pages—testing on real screens, fixing small friction points, and making interfaces cleaner to read and use.
+          </p>
+          <p>
+            Every project is a chance to tighten spacing, improve visual rhythm, and build practical digital work that stands out.
+          </p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <strong>Frontend Craft</strong>
+              <span>Semantic HTML, modern CSS, clean responsive behavior</span>
+            </div>
+            <div class="pillar">
+              <strong>Visual Detail</strong>
+              <span>Strong contrast, clear hierarchy, smooth motion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-gallery anim-card">
+          <figure class="photo-card">
+            <img src="portfolio-preview.jpg" alt="Preview of Samson Adewuyi's portfolio work" />
+            <figcaption>Workspace &amp; build preview</figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <img src="portfolio-preview.jpg" alt="Visual identity and project showcase" />
+            <figcaption>Visual craft &amp; ongoing iteration</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
   </main>
-<section id="projects" style="padding: 3rem 1.5rem; max-width: 900px; margin: 0 auto;">
-  <h2 style="margin-bottom: 1rem;">Sample Work</h2>
-  <a href="business-demo.html" style="display: block; text-decoration: none; color: inherit; border: 1px solid #333; border-radius: 10px; padding: 1.5rem;">
-    <h3 style="margin-bottom: 0.5rem;">PrimeCut Grooming Lounge</h3>
-    <p style="margin-bottom: 1rem; opacity: 0.85;">Clean, responsive barbershop landing page with pricing and WhatsApp booking.</p>
-    <span style="font-weight: bold; text-decoration: underline;">View Live Demo →</span>
-  </a>
-</section>
 
+  <footer class="footer">
+    <span>Samson Adewuyi</span>
+    <span>Built with HTML, CSS &amp; motion</span>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.pill-btn');
+    const workPanel = document.getElementById('panel-work');
+    const infoPanel = document.getElementById('panel-info');
+    const jumpToWork = document.getElementById('jumpToWork');
+    const jumpToInfo = document.getElementById('jumpToInfo');
+
+    function switchTab(targetTab) {
+      tabButtons.forEach((btn) => {
+        const isTarget = btn.dataset.tab === targetTab;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', String(isTarget));
+      });
+
+      const showWork = targetTab === 'work';
+      workPanel.hidden = !showWork;
+      infoPanel.hidden = showWork;
+
+      workPanel.classList.toggle('is-active', showWork);
+      infoPanel.classList.toggle('is-active', !showWork);
+
+      const activePanel = showWork ? workPanel : infoPanel;
+      activePanel.querySelectorAll('.anim-card').forEach((card, index) => {
+        card.style.animation = 'none';
+        card.offsetHeight; // trigger reflow
+        card.style.animation = `fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.09}s both`;
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    jumpToWork.addEventListener('click', () => {
+      switchTab('work');
+      workPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    jumpToInfo.addEventListener('click', () => {
+      switchTab('info');
+      infoPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
 </body>
 </html>
