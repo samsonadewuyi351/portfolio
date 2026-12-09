@@ -47,7 +47,7 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn-primary" id="jumpToWork">Explore 2 Projects ↓</button>
+          <button type="button" class="btn-primary" id="jumpToWork">Explore Projects ↓</button>
           <button type="button" class="btn-ghost" id="jumpToInfo">About Me</button>
         </div>
       </div>
@@ -151,14 +151,14 @@
     <span>Built with HTML, CSS &amp; motion</span>
   </footer>
 
-  <script>
+    <script>
     const tabButtons = document.querySelectorAll('.pill-btn');
     const workPanel = document.getElementById('panel-work');
     const infoPanel = document.getElementById('panel-info');
     const jumpToWork = document.getElementById('jumpToWork');
     const jumpToInfo = document.getElementById('jumpToInfo');
 
-    function switchTab(targetTab) {
+    function switchTab(targetTab, shouldScroll = false) {
       tabButtons.forEach((btn) => {
         const isTarget = btn.dataset.tab === targetTab;
         btn.classList.toggle('active', isTarget);
@@ -178,21 +178,20 @@
         card.offsetHeight; // trigger reflow
         card.style.animation = `fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.09}s both`;
       });
+
+      if (shouldScroll) {
+        requestAnimationFrame(() => {
+          activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
 
     tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
     });
 
-    jumpToWork.addEventListener('click', () => {
-      switchTab('work');
-      workPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    jumpToInfo.addEventListener('click', () => {
-      switchTab('info');
-      infoPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    jumpToWork.addEventListener('click', () => switchTab('work', true));
+    jumpToInfo.addEventListener('click', () => switchTab('info', true));
   </script>
 </body>
 </html>

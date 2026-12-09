@@ -270,7 +270,9 @@ a {
   font-weight: 600;
   letter-spacing: 0.08em;
 }
-
+.tab-panel {
+  scroll-margin-top: 24px;
+}
 /* Work Grid (2 Items) */
 .two-grid {
   display: grid;
