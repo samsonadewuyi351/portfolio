@@ -1,14 +1,14 @@
 :root {
   --bg: #05070c;
   --surface: #0b101b;
-  --surface-2: #101829;
+  --surface-2: #0f141e;
   --border: rgba(56, 189, 248, 0.16);
-  --border-bright: rgba(59, 130, 246, 0.55);
-  --text: #f3f7ff;
+  --border-bright: rgba(0, 0, 0, 0.55);
+  --text: #ffffffd8;
   --muted: #93a4c3;
-  --blue: #3b82f6;
-  --blue-bright: #60a5fa;
-  --cyan: #38bdf8;
+  --blue: #000000;
+  --blue-bright: #000000;
+  --cyan: #000000;
 }
 
 * {
@@ -111,7 +111,7 @@ a {
 }
 
 .pill-btn.active {
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: linear-gradient(135deg, #000000, #00000000);
   color: #ffffff;
   box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
 }
@@ -189,7 +189,7 @@ a {
 }
 
 .blue-grad {
-  background: linear-gradient(90deg, #60a5fa, #38bdf8, #93c5fd);
+  background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -228,7 +228,7 @@ a {
 
 .btn-primary {
   border: 0;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #000000, #000000);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
 }
@@ -307,13 +307,13 @@ a {
 
 .blue-tint {
   background:
-    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.28), transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.28), transparent 55%),
     linear-gradient(135deg, #0b1936, #070d1b);
 }
 
 .cobalt-tint {
   background:
-    radial-gradient(circle at 20% 25%, rgba(59, 130, 246, 0.32), transparent 58%),
+    radial-gradient(circle at 20% 25%, rgba(181, 207, 248, 0.32), transparent 58%),
     linear-gradient(135deg, #0d1630, #060a14);
 }
 
@@ -323,8 +323,8 @@ a {
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(5, 7, 12, 0.65);
-  border: 1px solid rgba(96, 165, 250, 0.35);
-  color: var(--blue-bright);
+  border: 1px solid rgba(198, 224, 255, 0.35);
+  color: var(--black);
 }
 
 .card-arrow {
