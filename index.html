@@ -101,8 +101,8 @@
       </div>
     </section>
 
-    <!-- INFO TAB PANEL (JOURNEY + PERSONAL PHOTOS) -->
-    <section id="panel-info" class="tab-panel" aria-label="Info" hidden>
+    <!-- INFO TAB PANEL (JOURNEY & IDENTITY) -->
+    <section id="panel-info" class="tab-panel is-active" aria-label="Info">
       <div class="section-head">
         <h2>Journey &amp; Identity</h2>
         <span class="count">INFO</span>
@@ -118,20 +118,7 @@
           <p>
             Every project is a chance to tighten spacing, improve visual rhythm, and build practical digital work that stands out.
           </p>
-
-          <div>
-            <div>
-            </div>
-            <div class="pillar">
-              <strong>Visual Detail</strong>
-              <span>Strong contrast, clear hierarchy, smooth motion</span>
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
-
-        
       </div>
     </section>
   </main>
@@ -141,7 +128,7 @@
     <span>Built with HTML, CSS &amp; motion</span>
   </footer>
 
-    <script>
+  <script>
     const tabButtons = document.querySelectorAll('.pill-btn');
     const workPanel = document.getElementById('panel-work');
     const infoPanel = document.getElementById('panel-info');
@@ -159,7 +146,7 @@
       const activePanel = showWork ? workPanel : infoPanel;
       activePanel.querySelectorAll('.anim-card').forEach((card, index) => {
         card.style.animation = 'none';
-        card.offsetHeight; // trigger reflow
+        card.offsetHeight;
         card.style.animation = `fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.09}s both`;
       });
 
