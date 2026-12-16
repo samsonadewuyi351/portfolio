@@ -128,19 +128,10 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-        <div class="photo-gallery anim-card">
-          <figure class="photo-card">
-            <img src="portfolio-preview.jpg" alt="Preview of Samson Adewuyi's portfolio work" />
-            <figcaption>Workspace &amp; build preview</figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <img src="portfolio-preview.jpg" alt="Visual identity and project showcase" />
-            <figcaption>Visual craft &amp; ongoing iteration</figcaption>
-          </figure>
-        </div>
+        
       </div>
     </section>
   </main>
@@ -165,12 +156,6 @@
       });
 
       const showWork = targetTab === 'work';
-      workPanel.hidden = !showWork;
-      infoPanel.hidden = showWork;
-
-      workPanel.classList.toggle('is-active', showWork);
-      infoPanel.classList.toggle('is-active', !showWork);
-
       const activePanel = showWork ? workPanel : infoPanel;
       activePanel.querySelectorAll('.anim-card').forEach((card, index) => {
         card.style.animation = 'none';

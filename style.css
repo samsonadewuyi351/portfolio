@@ -376,7 +376,7 @@ a {
 /* Info Tab Layout */
 .info-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr;
   gap: 22px;
   align-items: start;
 }
@@ -540,4 +540,9 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.tab-panel {
+  scroll-margin-top: 24px;
+  margin-bottom: 64px;
 }
