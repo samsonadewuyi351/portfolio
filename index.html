@@ -10,12 +10,13 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <header class="topbar">
     <a href="#top" class="brand" id="top">
       <span class="brand-name">Samson Adewuyi</span>
-      <span class="brand-role">Frontend &amp; UI/UX Builder</span>
+      <span class="brand-role role-rotator" id="roleRotator">Frontend Builder</span>
     </a>
 
     <nav class="pill-nav" aria-label="Portfolio sections">
@@ -62,7 +63,7 @@
 
       <div class="two-grid">
         <!-- Item 1: Barbershop Demo -->
-        <a href="business-demo.html" class="showcase-card anim-card">
+        <a href="business-demo.html" class="showcase-card anim-card reveal-item">
           <div class="card-preview blue-tint">
             <span class="preview-pill">Live Demo · 01</span>
             <span class="card-arrow">↗</span>
@@ -81,7 +82,7 @@
         </a>
 
         <!-- Item 2: Second Work Item -->
-        <a href="https://samsonadewuyi351.github.io/portfolio/" target="_blank" rel="noopener" class="showcase-card anim-card">
+        <a href="https://samsonadewuyi351.github.io/portfolio/" target="_blank" rel="noopener" class="showcase-card anim-card reveal-item">
           <div class="card-preview cobalt-tint">
             <span class="preview-pill">Web System · 02</span>
             <span class="card-arrow">↗</span>
@@ -109,7 +110,7 @@
       </div>
 
       <div class="info-layout">
-        <div class="story-box anim-card">
+        <div class="story-box anim-card reveal-item">
           <span class="eyebrow">Abuja, Nigeria · Computer Science &amp; Web Design</span>
           <h3>Learning by building, refining every detail.</h3>
           <p>
@@ -155,6 +156,8 @@
     const jumpToWork = document.getElementById('jumpToWork');
     const jumpToInfo = document.getElementById('jumpToInfo');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const roleRotator = document.getElementById('roleRotator');
 
     function setActivePill(targetTab) {
       tabButtons.forEach((btn) => {
@@ -177,8 +180,13 @@
     jumpToWork.addEventListener('click', () => scrollToSection('work'));
     jumpToInfo.addEventListener('click', () => scrollToSection('info'));
 
-    // Highlight Work or Info automatically as you scroll
     window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolledPct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      if (scrollProgress) {
+        scrollProgress.style.width = `${Math.min(100, Math.max(0, scrolledPct))}%`;
+      }
+
       const infoTop = infoPanel.getBoundingClientRect().top;
       if (infoTop <= window.innerHeight * 0.45) {
         setActivePill('info');
@@ -187,18 +195,61 @@
       }
     }, { passive: true });
 
-    // One-click copy for Gmail address
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('samsonadewuyi351@gmail.com');
-        copyEmailBtn.textContent = 'Copied!';
+    const revealEls = document.querySelectorAll('.reveal-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('is-visible');
+          }, idx * 90);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.showcase-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    if (roleRotator) {
+      const roles = ['Frontend Builder', 'UI/UX Designer', 'CS Student', 'Web Creator'];
+      let roleIndex = 0;
+      setInterval(() => {
+        roleRotator.classList.add('is-swapping');
         setTimeout(() => {
-          copyEmailBtn.textContent = 'Copy Gmail';
-        }, 2000);
-      } catch (err) {
-        copyEmailBtn.textContent = 'samsonadewuyi351@gmail.com';
-      }
-    });
+          roleIndex = (roleIndex + 1) % roles.length;
+          roleRotator.textContent = roles[roleIndex];
+          roleRotator.classList.remove('is-swapping');
+        }, 240);
+      }, 2400);
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('samsonadewuyi351@gmail.com');
+          copyEmailBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy Gmail';
+          }, 2000);
+        } catch (err) {
+          copyEmailBtn.textContent = 'samsonadewuyi351@gmail.com';
+        }
+      });
+    }
   </script>
 </body>
 </html>
