@@ -25,7 +25,7 @@
 
     <div class="top-links">
       <a href="https://github.com/samsonadewuyi351" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:samsonadewuyi351@gmail.com">Gmail ↗</a>
     </div>
   </header>
 
@@ -33,7 +33,7 @@
     <section class="hero reveal">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        <span>Black &amp; Blue Showcase · Work &amp; Identity</span>
+        <span>Abuja, Nigeria · Available for Web Projects</span>
       </div>
 
       <h1 class="hero-title">
@@ -43,17 +43,17 @@
 
       <div class="hero-bottom">
         <p class="hero-sub">
-          Focused on clean structure, responsive layouts, and real business pages that feel fast and intentional.
+          Computer Science student &amp; frontend builder focused on clean structure, responsive layouts, and real business websites that feel fast and intentional.
         </p>
 
         <div class="hero-actions">
           <button type="button" class="btn-primary" id="jumpToWork">Explore Projects ↓</button>
-          <button type="button" class="btn-ghost" id="jumpToInfo">About Me</button>
+          <button type="button" class="btn-ghost" id="jumpToInfo">About Me ↓</button>
         </div>
       </div>
     </section>
 
-    <!-- WORK TAB PANEL (2 FEATURED ITEMS) -->
+    <!-- WORK SECTION (2 FEATURED ITEMS) -->
     <section id="panel-work" class="tab-panel is-active" aria-label="Work">
       <div class="section-head">
         <h2>Selected Work</h2>
@@ -89,7 +89,7 @@
           <div class="card-content">
             <h3>Personal Portfolio &amp; UI Layout</h3>
             <p>
-              Custom responsive portfolio architecture with dark-blue visual hierarchy, interactive views, and GitHub Pages deployment.
+              Custom responsive portfolio architecture with dark-blue visual hierarchy, smooth section navigation, and GitHub Pages deployment.
             </p>
             <div class="tags">
               <span>UI/UX</span>
@@ -101,31 +101,51 @@
       </div>
     </section>
 
-    <!-- INFO TAB PANEL (JOURNEY & IDENTITY) -->
-    <section id="panel-info" class="tab-panel is-active" aria-label="Info">
+    <!-- ABOUT ME / INFO SECTION (ALWAYS VISIBLE ON SCROLL) -->
+    <section id="panel-info" class="tab-panel is-active" aria-label="About Me">
       <div class="section-head">
-        <h2>Journey &amp; Identity</h2>
+        <h2>About Me</h2>
         <span class="count">INFO</span>
       </div>
 
       <div class="info-layout">
         <div class="story-box anim-card">
-          <span class="eyebrow">My Journey</span>
+          <span class="eyebrow">Abuja, Nigeria · Computer Science &amp; Web Design</span>
           <h3>Learning by building, refining every detail.</h3>
           <p>
-            I enjoy taking ideas from rough layout concepts to working pages—testing on real screens, fixing small friction points, and making interfaces cleaner to read and use.
+            I'm Samson Adewuyi, a Computer Science undergraduate at Nile University of Nigeria and a frontend web designer. I build fast, mobile-first websites for local businesses and brands that want a clean online presence.
           </p>
           <p>
-            Every project is a chance to tighten spacing, improve visual rhythm, and build practical digital work that stands out.
+            My focus is turning rough layout concepts in Figma into responsive HTML and CSS pages—tightening spacing, sharpening visual contrast, and making every site easy to navigate on both phone and desktop.
           </p>
+
+          <div class="skills-row" aria-label="Core skills">
+            <span>HTML5 &amp; CSS3</span>
+            <span>Responsive Design</span>
+            <span>Figma UI/UX</span>
+            <span>Python</span>
+            <span>Git &amp; GitHub Pages</span>
+          </div>
+
+          <div class="contact-bar">
+            <a href="mailto:samsonadewuyi351@gmail.com" class="contact-btn primary-contact">
+              Email: samsonadewuyi351@gmail.com ↗
+            </a>
+            <button type="button" class="contact-btn copy-btn" id="copyEmailBtn">
+              Copy Gmail
+            </button>
+            <a href="https://github.com/samsonadewuyi351" target="_blank" rel="noopener" class="contact-btn">
+              GitHub ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>Samson Adewuyi</span>
-    <span>Built with HTML, CSS &amp; motion</span>
+    <span>Samson Adewuyi · Abuja, Nigeria</span>
+    <a href="mailto:samsonadewuyi351@gmail.com">samsonadewuyi351@gmail.com</a>
   </footer>
 
   <script>
@@ -134,35 +154,51 @@
     const infoPanel = document.getElementById('panel-info');
     const jumpToWork = document.getElementById('jumpToWork');
     const jumpToInfo = document.getElementById('jumpToInfo');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
 
-    function switchTab(targetTab, shouldScroll = false) {
+    function setActivePill(targetTab) {
       tabButtons.forEach((btn) => {
         const isTarget = btn.dataset.tab === targetTab;
         btn.classList.toggle('active', isTarget);
         btn.setAttribute('aria-selected', String(isTarget));
       });
+    }
 
-      const showWork = targetTab === 'work';
-      const activePanel = showWork ? workPanel : infoPanel;
-      activePanel.querySelectorAll('.anim-card').forEach((card, index) => {
-        card.style.animation = 'none';
-        card.offsetHeight;
-        card.style.animation = `fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.09}s both`;
-      });
-
-      if (shouldScroll) {
-        requestAnimationFrame(() => {
-          activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
+    function scrollToSection(targetTab) {
+      setActivePill(targetTab);
+      const section = targetTab === 'work' ? workPanel : infoPanel;
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+      btn.addEventListener('click', () => scrollToSection(btn.dataset.tab));
     });
 
-    jumpToWork.addEventListener('click', () => switchTab('work', true));
-    jumpToInfo.addEventListener('click', () => switchTab('info', true));
+    jumpToWork.addEventListener('click', () => scrollToSection('work'));
+    jumpToInfo.addEventListener('click', () => scrollToSection('info'));
+
+    // Highlight Work or Info automatically as you scroll
+    window.addEventListener('scroll', () => {
+      const infoTop = infoPanel.getBoundingClientRect().top;
+      if (infoTop <= window.innerHeight * 0.45) {
+        setActivePill('info');
+      } else {
+        setActivePill('work');
+      }
+    }, { passive: true });
+
+    // One-click copy for Gmail address
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('samsonadewuyi351@gmail.com');
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyEmailBtn.textContent = 'Copy Gmail';
+        }, 2000);
+      } catch (err) {
+        copyEmailBtn.textContent = 'samsonadewuyi351@gmail.com';
+      }
+    });
   </script>
 </body>
 </html>
